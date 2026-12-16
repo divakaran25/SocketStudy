@@ -53,6 +53,47 @@ Socket programming finds applications in various domains, including web developm
 4.	Networked Games: Online multiplayer games rely on socket programming to facilitate communication between game clients and servers.
 5.	RPC mechanisms: which allow processes to execute code on a remote server, often use socket programming for communication.
 
+## Program:
+
+## Server.py
+```
+import socket
+HOST = '127.0.0.1'  
+PORT = 65432       
+server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server_socket.bind((HOST, PORT))
+server_socket.listen()
+print(f"Server listening on {HOST}:{PORT}...")
+conn, addr = server_socket.accept()
+print(f"Connected by {addr}")
+while True:
+    data = conn.recv(1024)
+    if not data:
+        break
+    print(f"Received from client: {data.decode()}")
+    conn.sendall(b"Message received by server")
+conn.close()
+```
+
+## Client.py
+```
+import socket
+HOST = '127.0.0.1'  
+PORT = 65432       
+client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+client_socket.connect((HOST, PORT))
+message = "Hello, Server! This is Client."
+client_socket.sendall(message.encode())
+data = client_socket.recv(1024)
+print(f"Received from server: {data.decode()}")
+client_socket.close()
+```
+
+## Output
+
+![WhatsApp Image 2025-09-01 at 20 25 19_bcdf143b](https://github.com/user-attachments/assets/7f63fc69-0e23-4413-8e59-a27736b3ff8b)
+![WhatsApp Image 2025-09-01 at 20 25 19_52d4220c](https://github.com/user-attachments/assets/3f84bd44-687a-49ad-83d5-f847277012ab)
+
 
 ## Result:
-Thus the study of Socket Programming Completed Successfully
+Thus the study of Socket Programming Completed Successfully	
